@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.wolfhall.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.wolfhall.game"
+        minSdk 24
+        targetSdk 34
+        versionCode 20
+        versionName "0.0.6.0"
+
+        ndk {
+            abiFilters "arm64-v8a", "x86_64"
+        }
+
+        python {
+            buildPython "C:/Users/yangsijin/AppData/Local/Microsoft/WindowsApps/python.exe"
+            version "3.13"
+        }
+    }
+
+    signingConfigs {
+        release {
+            // Same key that signed every earlier build, so in-place upgrades
+            // keep working.  All three schemes are on because some OEM
+            // installers (Honor/MagicOS among them) reject v2-only APKs.
+            storeFile file("${System.getProperty('user.home')}/.android/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}

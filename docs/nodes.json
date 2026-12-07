@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-05T12:00:00Z",
+  "nodes": [
+    {"name": "225284.xyz", "host": "225284.xyz", "port": 11010},
+    {"name": "weiai", "host": "easytier.weiai.org.cn", "port": 11010},
+    {"name": "example-node", "host": "et.example.com", "port": 11010},
+    "et.example.org:11010"
+  ]
+}
